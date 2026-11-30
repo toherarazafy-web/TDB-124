@@ -11,7 +11,7 @@ import psycopg
 import streamlit as st
 from psycopg.rows import dict_row
 
-st.set_page_config(page_title="Dashboard bénéficiaires - agrégats", layout="wide")
+st.set_page_config(page_title="Dashboard bénéficiaires", layout="wide")
 
 logging.basicConfig(level=logging.INFO)
 LOGGER = logging.getLogger("beneficiary_dashboard")
@@ -229,7 +229,7 @@ if page == "Vue d'ensemble":
         )
         st.plotly_chart(fig, use_container_width=True)
 
-elif page == "Données agrégées":
+elif page == "Projet 124":
     st.subheader("Démographie")
     demography = safe_load("demography", url)
     if demography.empty:
