@@ -58,7 +58,18 @@ ALLOWED_QUERIES: Final[dict[str, str]] = {
         "SELECT * FROM analytics.v_household_activity "
         "ORDER BY registrations DESC, activity"
     ),
-    "quality": "SELECT * FROM analytics.v_quality ORDER BY metric_label",
+    "quality": """
+    SELECT
+        metric_label,
+        issue_count,
+        issue_rate_pct,
+        suppressed_small_cell
+    FROM analytics.v_quality
+    WHERE LOWER(metric_label) NOT LIKE '%subvention%'
+      AND LOWER(metric_label) NOT LIKE '%coupon%'
+      AND LOWER(metric_label) NOT LIKE '%voucher%'
+    ORDER BY metric_label
+""",
 }
 
 
