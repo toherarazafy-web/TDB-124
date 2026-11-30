@@ -127,8 +127,8 @@ h1,h2,h3{{color:var(--fao-legend-blue);letter-spacing:-.015em;}} h1{{border-bott
 [data-testid="stDataFrame"],[data-testid="stExpander"]{{border:1px solid var(--fao-light-blue);border-radius:8px;overflow:hidden;}}
 </style>""", unsafe_allow_html=True)
 
-st.title("Dashboard bénéficiaires - résumés agrégés")
-st.caption("Le dashboard interroge uniquement des vues SQL agrégées. Aucune ligne individuelle n'est chargée.")
+st.title("TDB bénéficiaires - projet 124")
+
 
 url = database_url()
 if not url:
